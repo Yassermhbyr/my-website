@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yasser</title>
+    <link rel="stylesheet" href="yasser.css">
+
+</head>
+
+
+<body>
+
+   <nav class="navbar">
+
+<div class="logo">LEARN</div>
+
+<ul class="menu">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="option.html">Option</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+<button class="btn" onclick="openLogin()">Login</button>
+
+<!-- Dashboard مخفي -->
+<section id="userDashboard" style="display:none; text-align:center; margin:50px 0;">
+  <h2>Welcome, <span id="usernameDisplay"></span>!</h2>
+  <p>This is your private dashboard.</p>
+</section>
+
+<!-- Login + Sign Up Popup -->
+<div id="loginPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;">
+  <div class="login-box">
+    <span class="close" onclick="closeLogin()" style="cursor:pointer;">×</span>
+
+    <h2 id="formTitle">Login</h2>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+      <input type="text" placeholder="Username" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+      <p>Don't have an account? <span onclick="showSignup()" style="color:blue; cursor:pointer;">Sign Up</span></p>
+    </form>
+
+    <!-- Sign Up Form -->
+    <form id="signupForm" style="display:none;">
+      <input type="text" placeholder="Username" required>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit">Sign Up</button>
+      <p>Already have an account? <span onclick="showLogin()" style="color:blue; cursor:pointer;">Login</span></p>
+    </form>
+
+  </div>
+</div>
+  
+
+<script>
+// فتح وغلق نافذة Login
+function openLogin() {
+  document.getElementById("loginPopup").style.display = "block";
+}
+function closeLogin() {
+  document.getElementById("loginPopup").style.display = "none";
+}
+
+// التبديل بين Login و Sign Up
+function showSignup() {
+  document.getElementById("loginForm").style.display = "none";
+  document.getElementById("signupForm").style.display = "block";
+  document.getElementById("formTitle").textContent = "Sign Up";
+}
+function showLogin() {
+  document.getElementById("signupForm").style.display = "none";
+  document.getElementById("loginForm").style.display = "block";
+  document.getElementById("formTitle").textContent = "Login";
+}
+
+// زر Login / Logout
+let loginBtn = document.getElementById("loginBtn");
+
+// Sign Up Form
+document.getElementById("signupForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  let username = this.querySelector('input[type="text"]').value;
+  let email = this.querySelector('input[type="email"]').value;
+  let password = this.querySelector('input[type="password"]').value;
+
+  // خزّن في LocalStorage
+  localStorage.setItem("user", JSON.stringify({username,email,password}));
+  alert("Account created successfully ✅");
+  showLogin();
+});
+
+// Login Form
+document.getElementById("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  let username = this.querySelector('input[type="text"]').value;
+  let password = this.querySelector('input[type="password"]').value;
+
+  let user = JSON.parse(localStorage.getItem("user"));
+  if(user && user.username === username && user.password === password){
+    alert("Login Successful ✅");
+    closeLogin();
+
+    // عرض واجهة المستخدم
+    document.getElementById("userDashboard").style.display = "block";
+    document.getElementById("usernameDisplay").textContent = user.username;
+
+    // تغيير زر Login → Logout
+    loginBtn.textContent = "Logout";
+    loginBtn.onclick = logout;
+  } else {
+    alert("Wrong Username or Password ❌");
+  }
+});
+
+// Logout
+function logout() {
+  // اخفاء واجهة المستخدم
+  document.getElementById("userDashboard").style.display = "none";
+
+  // تغيير الزر → Login
+  loginBtn.textContent = "Login";
+  loginBtn.onclick = openLogin;
+
+  // ممكن تمسح LocalStorage إذا تحب
+  // localStorage.removeItem("user");
+}
+
+// اغلاق Popup بالضغط خارجها
+window.onclick = function(event){
+  let popup = document.getElementById("loginPopup");
+  if(event.target === popup){
+    popup.style.display = "none";
+  }
+}
+</script>
+
+</nav>
+    <section class="cards">
+  <div class="card">
+    <h3>HTML Basics</h3>
+    <p>Learn the structure of web pages with HTML.</p>
+  </div>
+  
+  <div class="card">
+    <h3>CSS Styling</h3>
+    <p>Make your pages look beautiful with CSS.</p>
+  </div>
+  
+  <div class="card">
+    <h3>JavaScript</h3>
+    <p>Add interactivity and dynamic features.</p>
+  </div>
+</section>
+<section class="features">
+  <h2>Our Features</h2>
+  <div class="feature-cards">
+    <div class="feature-card">
+      <h3>Interactive Lessons</h3>
+      <p>Learn with hands-on exercises and projects.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Expert Guides</h3>
+      <p>Follow tutorials created by professionals.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Community Support</h3>
+      <p>Get help and share ideas with other learners.</p>
+    </div>
+  </div>
+
+<section class="projects">
+  <h2>Our Projects</h2>
+  <div class="project-gallery">
+    <img src="l lawliet.jpg" alt="Project 1">
+    <img src="aki.jpg" alt="Project 2">
+    <img src="Aki(1).jpg" alt="Project 3">
+    <img src="Nagi Seishero.jpg" alt="Project 4">
+  </div>
+</section>
+<section class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h4>How do I start learning?</h4>
+    <p>Click the "Get Started" button at the top and follow our beginner-friendly tutorials step by step.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Is this platform free?</h4>
+    <p>Yes! Most tutorials are completely free, and you can access them anytime.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Do I need prior experience?</h4>
+    <p>No, our courses are designed for complete beginners as well as those with some experience.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Can I ask questions if I get stuck?</h4>
+    <p>Absolutely! You can use the community forum or contact us directly for help.</p>
+  </div>
+</section>
+
+
+
+
+<section class="contact">
+  <h2>Contact Us</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Message" required></textarea>
+    <button type="submit" class="btn">Send Message</button>
+  </form>
+</section>
+</body>
+</html>

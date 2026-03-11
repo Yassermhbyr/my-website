@@ -1,0 +1,400 @@
+body {
+  background: linear-gradient(180deg, #141e30, #243b55);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background: linear-gradient(90deg,#141e30,#243b55);
+
+padding:20px 60px;
+
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+.logo{
+color:white;
+font-size:28px;
+font-weight:bold;
+letter-spacing:2px;
+}
+
+.menu{
+list-style:none;
+display:flex;
+}
+
+.menu li{
+margin-left:35px;
+}
+
+.menu a{
+text-decoration:none;
+color:white;
+font-size:18px;
+position:relative;
+padding:5px 0;
+
+transition:0.3s;
+}
+
+/* الخط المتحرك */
+
+.menu a::after{
+content:"";
+position:absolute;
+
+left:0;
+bottom:-5px;
+
+width:0%;
+height:3px;
+
+background:#00e5ff;
+
+transition:0.4s;
+}
+
+.menu a:hover::after{
+width:100%;
+}
+
+.menu a:hover{
+color:#00e5ff;
+}
+.btn{
+background: linear-gradient(45deg,#00c6ff,#0072ff);
+color: white;
+
+border: none;
+padding: 12px 30px;
+
+font-size: 18px;
+font-weight: bold;
+
+border-radius: 30px;
+
+cursor: pointer;
+
+transition: 0.3s;
+
+box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.btn:hover{
+transform: scale(1.1);
+
+box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+.cards{
+display:flex;
+justify-content: space-around;
+margin:50px 0;
+flex-wrap:wrap;
+}
+.card{
+background: #1e1e2f;
+color:white;
+padding:30px;
+width:300px;
+border-radius:15px;
+text-align:center;
+box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+transition:0.4s;
+margin:20px;
+}
+
+.card:hover{
+transform: translateY(-10px) scale(1.05);
+box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+background: linear-gradient(135deg,#141e30,#243b55);
+}
+
+.testimonials{
+  text-align:center;
+  margin:60px 0;
+  color:white;
+}
+.testimonials h2{
+  margin-bottom:40px;
+  font-size:28px;
+}
+.testimonial-cards{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.testimonial-card{
+  background:#1e1e2f;
+  color:white;
+  padding:20px;
+  margin:15px;
+  border-radius:15px;
+  width:250px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.3);
+  transition:0.4s;
+}
+.contact{
+  text-align:center;
+  margin:60px 0;
+  color:white;
+}
+ .contact{
+  text-align:center;
+  margin:60px 0;
+  color:white;
+}
+
+.contact h2{
+  font-size:28px;
+  margin-bottom:40px;
+}
+
+.contact form{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  max-width:500px;
+  margin:0 auto;
+}
+
+.contact input,
+.contact textarea{
+  width:100%;
+  padding:12px 15px;
+  margin:10px 0;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  font-size:16px;
+  background: #1e1e2f;
+  color:white;
+  transition:0.3s;
+}
+
+.contact input:focus,
+.contact textarea:focus{
+  background:#243b55;
+  box-shadow:0 0 10px #00e5ff;
+}
+
+.contact textarea{
+  height:120px;
+  resize:none;
+}
+.features{
+  text-align:center;
+  margin:60px 0;
+  color:white;
+}
+.features h2{
+  font-size:28px;
+  margin-bottom:40px;
+}
+.feature-cards{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.feature-card{
+  background:#1e1e2f;
+  color:white;
+  padding:25px;
+  margin:15px;
+  border-radius:15px;
+  width:280px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.3);
+  transition:0.4s;
+}
+.feature-card:hover{
+  transform:translateY(-10px) scale(1.05);
+  background: linear-gradient(135deg,#141e30,#243b55);
+  box-shadow:0 15px 30px rgba(0,0,0,0.5);
+}
+
+.projects{
+  text-align: center;
+  margin: 60px 0;
+  color: white;
+}
+
+.projects h2{
+  font-size: 28px;
+  margin-bottom: 40px;
+}
+
+/* معرض الصور */
+.project-gallery{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px; /* مسافة بين الصور */
+}
+
+/* كل صورة */
+.project-gallery img{
+  width: 250px;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  transition: transform 0.4s, box-shadow 0.4s;
+  cursor: pointer;
+}
+
+/* حركة عند المرور */
+.project-gallery img:hover{
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+.faq{
+  text-align: center;
+  margin: 60px 0;
+  color: white;
+}
+
+.faq h2{
+  font-size: 28px;
+  margin-bottom: 40px;
+}
+
+.faq-item{
+  background: #1e1e2f;
+  margin: 15px auto;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 600px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+/* حركة عند المرور */
+.faq-item:hover{
+  transform: scale(1.02);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.faq-item h4{
+  color: #00e5ff;
+  margin-bottom: 10px;
+}
+
+.faq-item p{
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+
+
+.contact button{
+  margin-top:15px;
+  background: linear-gradient(45deg,#00c6ff,#0072ff);
+  color:white;
+  border:none;
+  padding:12px 30px;
+  font-size:18px;
+  font-weight:bold;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.contact button:hover{
+  transform:scale(1.05);
+  box-shadow:0 8px 25px rgba(0,0,0,0.4); 
+
+}
+h2, h3 { text-shadow: 1px 1px 5px rgba(0,0,0,0.5); }
+
+.login-popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.6);
+
+display:none;
+justify-content:center;
+align-items:center;
+
+backdrop-filter:blur(5px);
+}
+
+.login-box{
+background:rgba(30,30,47,0.8);
+
+padding:40px;
+border-radius:15px;
+
+width:320px;
+text-align:center;
+
+backdrop-filter:blur(10px);
+
+box-shadow:0 20px 40px rgba(0,0,0,0.6);
+
+animation:popup 0.4s ease;
+position:relative;
+}
+
+.login-box input{
+width:100%;
+padding:12px;
+margin:10px 0;
+
+border:none;
+border-radius:10px;
+
+background:#243b55;
+color:white;
+}
+
+.close{
+position:absolute;
+top:10px;
+right:15px;
+
+font-size:25px;
+cursor:pointer;
+color:white;
+}
+
+@keyframes popup{
+from{
+transform:translateY(-50px);
+opacity:0;
+}
+
+to{
+transform:translateY(0);
+opacity:1;
+}
+}
+.switch{
+color:#00e5ff;
+cursor:pointer;
+font-weight:bold;
+}
+
+.switch:hover{
+text-decoration:underline;
+}
